@@ -17,7 +17,8 @@ Two separate skills:
 - Source code and git history may be confidential. Before anything is sent to a model,
   say what will be sent and ask. Never commit data taken from a user's workspace.
 - Never invent experience, numbers or responsibilities. Ask instead.
-- The final "submit" of a job application is always the user's click.
+- Claude submits an application only after the user picked that posting in the current
+  conversation. Passwords, codes, CAPTCHAs and identity numbers stay with the user.
 - Requires the Claude in Chrome extension for `apply`. Warn that job sites such as
   LinkedIn prohibit automation and accounts can be restricted.
 - Never use material from any employer.

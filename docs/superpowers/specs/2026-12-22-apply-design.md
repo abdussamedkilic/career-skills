@@ -1,7 +1,7 @@
 # apply: design
 
 Date: 2026-12-22
-Status: waiting for approval
+Status: approved
 
 ## Intent
 
@@ -109,14 +109,16 @@ stops.
 | Command | Does |
 |---|---|
 | `check` | Reads found postings as JSON and marks each as new, already seen, or same company with another posting |
-| `add` | Stores a posting with status `listed`, `skipped`, `applied`, `unclear`, `interview`, `rejected` or `offer`, and a reason |
+| `add` | Reads postings as JSON and stores each with status `listed`, `skipped`, `applied`, `unclear`, `interview`, `rejected` or `offer`, and a reason |
+| `set` | Changes the status of one posting by its number |
 | `list` | Prints the log, filtered by status, company or date |
 
 - A posting is recognised by its site ID, or by company and title when the same job is
   on both sites. Company names are compared without legal forms, case and accents.
 - Another posting at the same company is shown together with the history, not hidden.
-- A posting that was applied to cannot be added as `applied` a second time without an
-  explicit flag.
+- `unclear` is written right before submitting and becomes `applied` after the
+  confirmation. Neither can be written over an existing application without an explicit
+  flag, so an interrupted run cannot apply twice.
 
 ### Data, outside the repository
 
