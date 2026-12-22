@@ -1,0 +1,67 @@
+% CV template for cv-from-git. The person below is made up: replace everything.
+%
+% Style:    cv-classic, cv-modern or cv-europass. Changing this one word is enough.
+% Language: english, turkish, german, french, ... (affects hyphenation; translate
+%           the headings yourself).
+%
+% In text, escape these characters:  \& \% \$ \# \_ \{ \}
+% and write  \textbackslash{}  \textasciitilde{}  \textasciicircum{}  for \ ~ ^
+\documentclass[english]{cv-classic}
+
+% Delete the lines that do not apply.
+\cvname{Ayşe Örnek}
+\cvheadline{Software Developer}
+\cvlocation{Example City, Example Country}
+\cvphone{+00 000 000 00 00}
+\cvemail{ayse@example.com}
+\cvlinkedin{linkedin.com/in/example}
+\cvgithub{github.com/example}
+
+\begin{document}
+\makecvheader
+
+\cvsection{Summary}
+\cvtext{Backend developer with four years of experience in invoicing and warehouse
+software, mainly in Python. Enjoys turning slow manual steps into reliable services.}
+
+\cvsection{Work Experience}
+
+% Newest first. \cventry{title}{dates}{organisation}{place}
+\cventry{Software Developer}{Mar 2024 -- Present}{Example Ltd}{Example City}
+\cvtext{Invoicing software for small shops.}
+\begin{cvlist}
+  \item Built the invoice export service that produces monthly reports as PDF and CSV.
+  \item Moved the login flow to OAuth 2.0 and removed the old session code.
+  \item Replaced nightly batch imports with a queue, so orders appear within minutes.
+  \item Added integration tests for the tax rules of three countries.
+\end{cvlist}
+\cvtech{Tech stack}{Python, FastAPI, PostgreSQL, RabbitMQ, Docker}
+
+\cventry{Junior Developer}{Jul 2022 -- Feb 2024}{Sample GmbH}{Remote}
+\cvtext{Warehouse management for online retailers.}
+\begin{cvlist}
+  \item Developed the stock overview in React, with filters and CSV download.
+  \item Wrote the REST endpoints behind the barcode scanner app.
+  \item Took part in the upgrade from Django 3 to Django 4.
+\end{cvlist}
+\cvtech{Tech stack}{Python, Django, React, TypeScript, MySQL}
+
+\cvsection{Projects}
+
+\cventry{Open-source log viewer}{2024}{Personal project}{}
+\begin{cvlist}
+  \item Command line tool that filters and colours structured logs.
+\end{cvlist}
+
+\cvsection{Technical Skills}
+\cvskill{Programming}{Python, SQL, TypeScript}
+\cvskill{Backend and frontend}{FastAPI, Django, React}
+\cvskill{Tools}{Git, Docker, Linux, GitHub Actions}
+
+\cvsection{Education}
+\cventry{BSc Computer Engineering}{2018 -- 2022}{Example University}{Example City}
+
+\cvsection{Languages}
+\cvtext{Turkish (native), English (B2)}
+
+\end{document}

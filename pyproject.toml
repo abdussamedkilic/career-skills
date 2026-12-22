@@ -1,0 +1,23 @@
+[project]
+name = "career-skills"
+version = "0.1.0"
+description = "Agent skills that help developers turn their git history into a CV"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-xdist>=3.9.0",
+    "ruff>=0.17.8",
+]

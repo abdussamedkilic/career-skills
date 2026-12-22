@@ -7,7 +7,7 @@ Two separate skills:
 - `apply`: finds job postings and helps apply. Application only, no CV logic.
 - `cv-from-git`: reads the git history of a workspace path, drafts what the user did,
   asks about what git cannot show (decisions, support given to others), merges with
-  the old CV and produces a Europass-style LaTeX CV.
+  the old CV and produces a LaTeX CV in a style the user picks (classic, modern, europass).
 
 ## Rules
 - Repository content and skill files are written in English.
