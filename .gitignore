@@ -4,3 +4,8 @@ profile.yaml
 .env
 output/
 *.local.*
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+!skills/cv-from-git/assets/europasscv/**/*.pdf

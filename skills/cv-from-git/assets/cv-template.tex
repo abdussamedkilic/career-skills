@@ -1,0 +1,74 @@
+% CV template for cv-from-git. The person below is made up: replace everything.
+% Compile with Tectonic, XeLaTeX, LuaLaTeX or pdfLaTeX.
+%
+% In text, escape these characters:  \& \% \$ \# \_ \{ \}
+% and write  \textbackslash{}  \textasciitilde{}  \textasciicircum{}  for \ ~ ^
+%
+% The class finds its font by name, which fails where fonts are not installed
+% system-wide (Tectonic). These lines point it to the font files instead.
+\RequirePackage{iftex}
+\ifPDFTeX\else
+  \RequirePackage{fontspec}
+  \defaultfontfeatures[TeX Gyre Heros]{
+    Extension      = .otf,
+    UprightFont    = texgyreheros-regular,
+    BoldFont       = texgyreheros-bold,
+    ItalicFont     = texgyreheros-italic,
+    BoldItalicFont = texgyreheros-bolditalic}
+\fi
+
+% Set the language in both places, for example turkish, german or french.
+\documentclass[english,a4paper,nologo]{europasscv}
+\usepackage[english]{babel}
+
+\ecvname{Ayşe Örnek}
+% Delete the lines that do not apply.
+\ecvaddress{Example City, Example Country}
+\ecvmobile{+00 000 000 00 00}
+\ecvemail{ayse@example.com}
+\ecvgithubpage{github.com/example}
+\ecvlinkedinpage{linkedin.com/in/example}
+\ecvfootnote{}
+
+\begin{document}
+\begin{europasscv}
+\ecvpersonalinfo
+
+% Two or three sentences.
+\ecvbigitem{Profile}{Backend developer working on payment and reporting services.}
+
+\ecvsection{Work experience}
+
+% Newest first. Repeat this block for each job.
+\ecvtitle{03/2023 -- Present}{Software Developer}
+\ecvitem{}{Example Ltd, Example City}
+\ecvitem{}{%
+  \begin{ecvitemize}
+    \item Built the invoice export service that produces monthly reports as PDF and CSV.
+    \item Moved the login flow to OAuth 2.0 and removed the old session code.
+  \end{ecvitemize}}
+\ecvitem{Technologies}{Python, FastAPI, PostgreSQL, Docker}
+
+\ecvsection{Projects}
+
+\ecvtitle{2024}{Open-source log viewer}
+\ecvitem{}{Command line tool that filters and colours structured logs.}
+
+\ecvsection{Education and training}
+
+\ecvtitle{2018 -- 2022}{BSc Computer Engineering}
+\ecvitem{}{Example University}
+
+\ecvsection{Personal skills}
+
+\ecvmothertongue{Turkish}
+\ecvlanguageheader
+% Listening, reading, spoken interaction, spoken production, writing.
+\ecvlanguage{English}{B2}{C1}{B2}{B2}{B2}
+\ecvlanguagefooter
+
+\ecvblueitem{Programming}{Python, SQL, TypeScript}
+\ecvblueitem{Tools}{Git, Docker, Linux}
+
+\end{europasscv}
+\end{document}

@@ -2,9 +2,43 @@
 
 Agent skills that help developers turn their git history into a CV and apply for jobs.
 
-Status: work in progress, not usable yet.
+| Skill | Does | Status |
+|---|---|---|
+| `skills/cv-from-git` | Finds the work you forgot in local git history and updates your CV | In testing |
+| `skills/apply` | Job search and application helper | Not designed yet |
 
-- `skills/cv-from-git` - CV draft from git history, completed by questions
-- `skills/apply` - job search and application helper
+## cv-from-git
 
-License: MIT
+It scans the git repositories in a folder, lists what you did, compares that with
+your current CV, asks about the gaps and produces a Europass-style CV as LaTeX and PDF.
+
+Needs git, Python 3.10 or newer and an agent that supports skills, such as Claude Code.
+For the PDF it uses an installed LaTeX or offers to install
+[Tectonic](https://github.com/tectonic-typesetting/tectonic).
+
+Install by copying `skills/cv-from-git` to `~/.claude/skills/`, then ask:
+"Update my CV from the repositories in ~/code".
+
+### Privacy
+
+- The scan runs on your computer. Commit messages reach the AI model only for
+  repositories you approve, and code only for single commits you agree to.
+- The first summary does show repository folder names, your own git names and
+  emails, commit counts and dates.
+- Common secret formats are masked. This is best effort, not a guarantee.
+- Your data stays in `~/.career-skills/`. Back it up.
+- Check your confidentiality obligations before approving an employer's repository.
+
+## Development
+
+```sh
+uv sync
+uv run pytest -n auto
+uv run ruff check .
+```
+
+## License
+
+MIT. `skills/cv-from-git/assets/europasscv` is an unmodified copy of the
+[europasscv](https://ctan.org/pkg/europasscv) package by Giacomo Mazzamuto, under
+the LaTeX Project Public License 1.3.

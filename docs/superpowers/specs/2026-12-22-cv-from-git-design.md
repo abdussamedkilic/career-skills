@@ -1,7 +1,7 @@
 # cv-from-git: design
 
 Date: 2026-12-22
-Status: waiting for approval
+Status: approved
 
 ## Intent
 
@@ -82,6 +82,7 @@ skills/cv-from-git/
   SKILL.md                    the flow and the rules
   scripts/scan.py             Python 3.10+, standard library only
   assets/cv-template.tex      europasscv template with placeholders
+  assets/europasscv/          unmodified copy of the LaTeX package
   references/writing.md       how to phrase work items and what to ask
 tests/                        pytest, uses temporary git repositories
 ```
@@ -156,7 +157,8 @@ These were not discussed; they are proposals to check during review.
   the latest remote history.
 - The career record is Markdown, so the user can read and edit it by hand.
 
-## Open risk
+## Checked during the build
 
-Tectonic has not been tried with `europasscv` yet. This is checked first during
-the build. If it fails, the fallback is a regular TeX Live or MiKTeX install.
+Tectonic 0.17 compiles `europasscv` with two workarounds: the template points the
+class to its font by file name, and the skill ships an unmodified copy of the
+package because Tectonic's bundle lacks the language and icon files.
