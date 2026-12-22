@@ -12,7 +12,7 @@ spec = importlib.util.spec_from_file_location("scan", SCRIPT)
 scan = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(scan)
 
-ME = ("Ali Kılıç", "ali@example.com")
+ME = ("Ali Işık", "ali@example.com")
 OTHER = ("Jane Colleague", "jane@corp.example")
 
 
@@ -20,7 +20,7 @@ OTHER = ("Jane Colleague", "jane@corp.example")
 def isolated(tmp_path, monkeypatch):
     config = tmp_path / "gitconfig"
     config.write_text(
-        "[user]\n\tname = Ali Kılıç\n\temail = ali@example.com\n"
+        "[user]\n\tname = Ali Işık\n\temail = ali@example.com\n"
         "[init]\n\tdefaultBranch = main\n[core]\n\tautocrlf = false\n",
         encoding="utf-8",
     )
@@ -115,10 +115,10 @@ def test_summary_hides_messages_and_colleagues(ws, run):
 def test_suggests_similar_identities(ws, run):
     repo = init(ws / "api")
     commit(repo, "a")
-    commit(repo, "b", who=("Ali Kilic", "ali.kilic@oldjob.example"))
-    commit(repo, "c", who=("akilic", "123+ali@users.noreply.github.com"))
+    commit(repo, "b", who=("Ali Isik", "ali.isik@oldjob.example"))
+    commit(repo, "c", who=("aisik", "123+ali@users.noreply.github.com"))
     out = run("scan", ws)
-    assert "ali.kilic@oldjob.example" in out
+    assert "ali.isik@oldjob.example" in out
     assert "123+ali@users.noreply.github.com" in out
 
 

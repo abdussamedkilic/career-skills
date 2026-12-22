@@ -157,6 +157,13 @@ These were not discussed; they are proposals to check during review.
   the latest remote history.
 - The career record is Markdown, so the user can read and edit it by hand.
 
+## Change after the first trial: styles
+
+The Europass look alone was judged worse than an ordinary one-column CV. The skill now
+ships three styles (`classic`, `modern`, `europass`) that share one set of commands, so
+one word switches the look. It shows sample images and recommends the style closest to
+the user's current CV. This replaces every mention of a fixed Europass output above.
+
 ## Checked during the build
 
 Tectonic 0.17 compiles `europasscv` with two workarounds: the template points the

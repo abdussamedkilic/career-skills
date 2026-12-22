@@ -1,0 +1,36 @@
+% Commands shared by the cv-* classes: contact details and small helpers.
+\ProvidesPackage{cv-common}[2026/12/22 Shared parts of the CV styles]
+\RequirePackage{etoolbox}
+
+\newcommand*{\cv@field}[1]{\csdef{cv@#1}{}\csdef{cv#1}##1{\csdef{cv@#1}{##1}}}
+\cv@field{name}
+\cv@field{headline}
+\cv@field{location}
+\cv@field{phone}
+\cv@field{email}
+\cv@field{website}
+\cv@field{github}
+\cv@field{linkedin}
+
+% Each style may redefine these two.
+\newcommand*{\cv@icon}[1]{}
+\newcommand*{\cv@separator}{\ |\ }
+
+\newif\ifcv@first
+\newcommand{\cv@put}[3]{%
+  \ifcsempty{cv@#1}{}{%
+    \ifcv@first\cv@firstfalse\else\cv@separator\allowbreak\fi
+    \mbox{\cv@icon{#2}#3}}}
+\newcommand*{\cv@link}[1]{\href{https://\csuse{cv@#1}}{\csuse{cv@#1}}}
+
+\newcommand{\cv@personal}{\cv@firsttrue
+  \cv@put{location}{address}{\cv@location}%
+  \cv@put{phone}{mobile}{\cv@phone}%
+  \cv@put{email}{mail}{\href{mailto:\cv@email}{\cv@email}}}
+\newcommand{\cv@online}{\cv@firsttrue
+  \cv@put{linkedin}{linkedin}{\cv@link{linkedin}}%
+  \cv@put{github}{github}{\cv@link{github}}%
+  \cv@put{website}{website}{\cv@link{website}}}
+\newcommand{\cv@ifonline}[1]{%
+  \ifboolexpr{test {\ifcsempty{cv@linkedin}} and test {\ifcsempty{cv@github}}
+    and test {\ifcsempty{cv@website}}}{}{#1}}

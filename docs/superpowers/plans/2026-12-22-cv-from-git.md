@@ -19,7 +19,7 @@
 
 ## Review Focus
 
-- Turkish letters in names: `Kılıç` and `Kilic` are suggested as the same person.
+- Turkish letters in names: `Işık` and `Isik` are suggested as the same person.
 - One repository fails (broken, wrong owner): the others are still scanned and the failure is listed.
 - Repository configured with an external diff program: it is never run.
 - Partial clone: no download is triggered; line counts are reported as unavailable.

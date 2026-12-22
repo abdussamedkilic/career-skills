@@ -10,13 +10,24 @@ Agent skills that help developers turn their git history into a CV and apply for
 ## cv-from-git
 
 It scans the git repositories in a folder, lists what you did, compares that with
-your current CV, asks about the gaps and produces a Europass-style CV as LaTeX and PDF.
+your current CV, asks about the gaps and produces an updated CV as LaTeX and PDF.
+
+### Styles
+
+The skill suggests the style closest to your current CV. Switching later means
+changing one word in the `.tex` file. The person in the samples is made up.
+
+| Classic | Modern | Europass |
+|---|---|---|
+| ![Classic style](skills/cv-from-git/assets/previews/classic.png) | ![Modern style](skills/cv-from-git/assets/previews/modern.png) | ![Europass style](skills/cv-from-git/assets/previews/europass.png) |
+
+### Install
 
 Needs git, Python 3.10 or newer and an agent that supports skills, such as Claude Code.
 For the PDF it uses an installed LaTeX or offers to install
 [Tectonic](https://github.com/tectonic-typesetting/tectonic).
 
-Install by copying `skills/cv-from-git` to `~/.claude/skills/`, then ask:
+Copy `skills/cv-from-git` to `~/.claude/skills/`, then ask:
 "Update my CV from the repositories in ~/code".
 
 ### Privacy

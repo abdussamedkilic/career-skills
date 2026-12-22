@@ -1,6 +1,6 @@
 ---
 name: cv-from-git
-description: Use when a developer wants to create or update a CV or resume from their git history, find out what they worked on in past projects or jobs, or recover work they have forgotten across the repositories in a workspace. Produces a Europass-style LaTeX and PDF CV.
+description: Use when a developer wants to create or update a CV or resume from their git history, find out what they worked on in past projects or jobs, or recover work they have forgotten across the repositories in a workspace. Produces a LaTeX and PDF CV in a style the user picks.
 ---
 
 # cv-from-git
@@ -132,27 +132,46 @@ Store contact details, education and languages in `profile.yaml`. Run `recorded`
 for each repository whose items are saved. Remind the user to back this folder up,
 since a lost computer is how work history disappears.
 
-### 8. Produce the CV
+### 8. Choose the look
+
+Show the user the sample images, which use a made-up person, and let them pick:
+
+| Style | Looks like | Preview |
+|---|---|---|
+| `cv-classic` | Serif, centred name, small-caps headings, one column | `assets/previews/classic.png` |
+| `cv-modern` | Sans serif, left-aligned name, one accent colour | `assets/previews/modern.png` |
+| `cv-europass` | Two columns with blue headings, needs more space | `assets/previews/europass.png` |
+
+Send or open the images if you can. Otherwise describe the styles and give the paths.
+
+Recommend the style closest to their current CV, or `cv-classic` if they have none.
+Keep what they are used to: section order, headings and how the name is written. If
+they gave you the LaTeX source of their CV and like its design, edit a copy of that
+source instead of using a template.
+
+### 9. Produce the CV
 
 1. Copy `assets/cv-template.tex` to `~/.career-skills/cv/YYYY-MM-DD-<language>.tex`.
    If the name is taken, add `-2`. Never overwrite an older CV.
-2. Replace all made-up content, translate the section titles, and escape special
-   characters as the comments in the template explain.
+2. Set the style and language in the `\documentclass` line. Replace all made-up
+   content, translate the headings, and escape special characters as the comments in
+   the template explain.
 3. Compile inside `~/.career-skills/cv/`:
-   - Tectonic: `tectonic -X compile -Z search-path=SKILL_DIR/assets/europasscv <file>.tex`
-   - Otherwise: `latexmk -xelatex <file>.tex` with `TEXINPUTS` set to
-     `SKILL_DIR/assets/europasscv` followed by the path separator (`;` on Windows,
-     `:` elsewhere), so the standard files are still found.
+   - Tectonic: `tectonic -X compile -Z search-path=SKILL_DIR/assets/styles -Z search-path=SKILL_DIR/assets/europasscv <file>.tex`
+   - Otherwise: `latexmk -xelatex <file>.tex` with `TEXINPUTS` set to both folders,
+     separated by and ending with the path separator (`;` on Windows, `:` elsewhere),
+     so the standard files are still found.
 4. Look at every page of the PDF. Fix overflowing text, broken characters, headings
    separated from their content and leftover template content.
 5. Check each line against its source once more. Give the user the `.pdf` and
-   `.tex` paths and ask for final corrections.
+   `.tex` paths and ask for final corrections. To try another style, change the one
+   word in `\documentclass` and compile again.
 
 If no LaTeX is installed, offer Tectonic, a single program from
 <https://github.com/tectonic-typesetting/tectonic/releases> (`brew install tectonic`
 on macOS). Install it only if the user agrees. Its first run downloads packages and
 can take several minutes, so run it in the background. If the user declines, deliver
 the `.tex` file and explain how to compile it, for example on Overleaf together with
-the `assets/europasscv` folder.
+the files in `assets/styles` (and the `assets/europasscv` folder for `cv-europass`).
 
-The layout follows the 2013 Europass style and is not an official Europass document.
+`cv-europass` follows the 2013 Europass look and is not an official Europass document.
