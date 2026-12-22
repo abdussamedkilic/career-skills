@@ -1,0 +1,6 @@
+*.pdf
+*.docx
+profile.yaml
+.env
+output/
+*.local.*
