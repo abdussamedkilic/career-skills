@@ -48,6 +48,10 @@ Ask one question at a time throughout.
 Read `~/.career-skills/career-record.md` and `profile.yaml` if they exist. Then
 find out the workspace path, the current CV file (or none) and the CV language.
 
+If the repositories they need are missing, look for backups: an archive such as
+`.tar.gz` or `.zip` often still holds the `.git` folder. Extract only that folder to
+a temporary place, never open credential files next to it, and delete the copy at the end.
+
 Before scanning, tell the user what the AI model will see:
 
 - now: repository folder names, their own likely git names and emails, commit
@@ -104,7 +108,9 @@ Show four groups, leaving out empty ones:
 | Conflicting, such as different dates | Ask which is right |
 | In the CV, no trace in git | Keep it. Missing git history proves nothing |
 
-Recommend the strongest items for the CV and let the user choose. Point out
+Recommend the strongest items for the CV and let the user choose. Aim for two pages
+at most and about seven lines per job: a new line should replace a weaker one, and
+what is left out stays in the record. Keep the wording plain. Point out
 client names, internal project names and figures that may be confidential, and
 offer a generic wording.
 
@@ -137,8 +143,8 @@ since a lost computer is how work history disappears.
    - Otherwise: `latexmk -xelatex <file>.tex` with `TEXINPUTS` set to
      `SKILL_DIR/assets/europasscv` followed by the path separator (`;` on Windows,
      `:` elsewhere), so the standard files are still found.
-4. Look at every page of the PDF. Fix overflowing text, broken characters, lone
-   headings and leftover template content.
+4. Look at every page of the PDF. Fix overflowing text, broken characters, headings
+   separated from their content and leftover template content.
 5. Check each line against its source once more. Give the user the `.pdf` and
    `.tex` paths and ask for final corrections.
 

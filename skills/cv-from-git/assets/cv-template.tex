@@ -18,28 +18,37 @@
 \fi
 
 % Set the language in both places, for example turkish, german or french.
-\documentclass[english,a4paper,nologo]{europasscv}
+\documentclass[english,a4paper,nologo,notitle]{europasscv}
 \usepackage[english]{babel}
 
 \ecvname{Ayşe Örnek}
-% Delete the lines that do not apply.
-\ecvaddress{Example City, Example Country}
-\ecvmobile{+00 000 000 00 00}
-\ecvemail{ayse@example.com}
-\ecvgithubpage{github.com/example}
-\ecvlinkedinpage{linkedin.com/in/example}
 \ecvfootnote{}
+% Icons: address, mobile, mail, website, github, gitlab, linkedin.
+\newcommand{\cvicon}[1]{\raisebox{-1.5pt}{\includegraphics[width=0.34cm]{icons/#1_europass_icon.pdf}}~}
 
 \begin{document}
+% Compact layout. The class sets its own sizes when the document begins, so these
+% lines only work here.
+\newgeometry{left=1.4cm,right=1.4cm,top=1.7cm,bottom=1.7cm,footskip=0.8cm}
+\ecvLeftColumnWidth{38mm}
 \begin{europasscv}
-\ecvpersonalinfo
+
+% Delete what does not apply.
+\ecvitem{\ecvsectionstyle{Contact}}{%
+  {\Large Ayşe Örnek}\par\vspace{5pt}
+  \cvicon{address}Example City, Example Country\quad
+  \cvicon{mobile}+00 000 000 00 00\quad
+  \cvicon{mail}\href{mailto:ayse@example.com}{ayse@example.com}\par\vspace{3pt}
+  \cvicon{github}\href{https://github.com/example}{github.com/example}\quad
+  \cvicon{linkedin}\href{https://linkedin.com/in/example}{linkedin.com/in/example}}
 
 % Two or three sentences.
-\ecvbigitem{Profile}{Backend developer working on payment and reporting services.}
+\ecvblueitem{Profile}{Backend developer working on payment and reporting services.}
 
 \ecvsection{Work experience}
 
-% Newest first. Repeat this block for each job.
+% Newest first. Repeat this block for each job. A list never splits across pages:
+% if a heading is left alone at the bottom of a page, put \newpage before it.
 \ecvtitle{03/2023 -- Present}{Software Developer}
 \ecvitem{}{Example Ltd, Example City}
 \ecvitem{}{%
@@ -54,13 +63,15 @@
 \ecvtitle{2024}{Open-source log viewer}
 \ecvitem{}{Command line tool that filters and colours structured logs.}
 
-\ecvsection{Education and training}
+\ecvsection{Education}
 
 \ecvtitle{2018 -- 2022}{BSc Computer Engineering}
 \ecvitem{}{Example University}
 
 \ecvsection{Personal skills}
 
+% Use the table only if the user gave a level for each skill. Otherwise write
+% \ecvitem{Languages}{Turkish (native), English (B2)}
 \ecvmothertongue{Turkish}
 \ecvlanguageheader
 % Listening, reading, spoken interaction, spoken production, writing.
