@@ -4,8 +4,8 @@ Agent skills that help developers turn their git history into a CV and apply for
 
 | Skill | Does | Status |
 |---|---|---|
-| `skills/cv-from-git` | Finds the work you forgot in local git history and updates your CV | In testing |
-| `skills/apply` | Finds fitting jobs on LinkedIn and Indeed and applies to the ones you pick | In testing |
+| `skills/cv-from-git` | Finds the work you forgot in local git history and updates your CV | Beta |
+| `skills/apply` | Finds fitting jobs on LinkedIn and Indeed and applies to the ones you pick | Beta |
 
 ## cv-from-git
 
