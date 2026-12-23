@@ -190,3 +190,29 @@ def test_refused_batch_stores_nothing(add, run, tmp_path):
     assert "Sample" not in run("list")
     file.write_text(json.dumps([{**new, "status": "sent"}]), encoding="utf-8")
     assert "status" in run("add", file, code=2)
+
+
+def test_earlier_application_without_address_can_be_stored(run, check, tmp_path):
+    file = tmp_path / "old.json"
+    old = {"company": "Example Ltd", "title": "Data Engineer", "status": "applied"}
+    file.write_text(json.dumps([old]), encoding="utf-8")
+    run("add", file)
+    assert check(posting()).startswith("SEEN")
+    assert check(posting(title="AI Engineer")).startswith("SAME COMPANY")
+    assert "url" in check({"company": "Example Ltd", "title": "Data Engineer"}, code=2)
+
+
+def test_longer_company_name_shows_history_but_hides_nothing(add, check):
+    add("rejected", "Example", "Data Engineer")
+    out = check(posting("Example Business Solutions", url=INDEED.format("ab12")))
+    assert out.startswith("SAME COMPANY")
+    assert check(posting("Exampleton", url=LINKEDIN.format(2))).startswith("NEW")
+
+
+def test_date_of_an_earlier_application_is_kept(add, log):
+    add("applied", applied_on="2025-11-03")
+    add("applied", "Sample GmbH", url=LINKEDIN.format(2), applied_on="unknown")
+    first, second = json.loads(log.read_text(encoding="utf-8"))
+    assert first["applied_on"] == "2025-11-03"
+    assert "applied_on" not in second
+    assert "applied_on" in add("applied", "Demo", url=LINKEDIN.format(3), applied_on="May", code=2)

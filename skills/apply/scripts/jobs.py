@@ -104,18 +104,23 @@ def posting_key(url: str) -> tuple[str, str]:
     return host, f"{parts.path.rstrip('/')}?{kept}"
 
 
-def same_company(posting: dict, records: list[dict]) -> list[dict]:
-    key = company_key(posting["company"])
-    return [r for r in records if company_key(r["company"]) == key]
+def related_company(posting: dict, records: list[dict]) -> list[dict]:
+    """Records of the same company, also when one name is a longer form of the other."""
+    key = company_key(posting["company"]) + " "
+    keys = ((r, company_key(r["company"]) + " ") for r in records)
+    return [r for r, other in keys if key.startswith(other) or other.startswith(key)]
 
 
 def find(posting: dict, records: list[dict]) -> dict | None:
     """The record of this posting, also when it was found on another site."""
-    key = posting_key(posting["url"])
+    key = posting_key(posting.get("url") or "")
     for record in records:
         if key in map(posting_key, record["urls"]):
             return record
-    for record in same_company(posting, records):
+    company = company_key(posting["company"])
+    for record in records:
+        if company_key(record["company"]) != company:
+            continue
         sites = {posting_key(url)[0] for url in record["urls"]}
         # The same title under a new ID on the same site is a repost or a second opening.
         if key[0] not in sites and title_key(record["title"]) == title_key(posting["title"]):
@@ -140,18 +145,18 @@ def describe(record: dict) -> str:
     return " | ".join(p for p in parts if p)
 
 
-def checked(posting: object, where: str) -> dict:
+def checked(posting: object, where: str, need_url: bool) -> dict:
     if not isinstance(posting, dict):
         raise Refused(f"{where}: expected an object with company, title, url and place.")
-    for field in ("company", "title", "url"):
+    for field in ("company", "title", "url") if need_url else ("company", "title"):
         if not isinstance(posting.get(field), str) or not posting[field].strip():
             raise Refused(f"{where}: {field} is missing.")
-    if not urlsplit(posting["url"]).hostname:
+    if posting.get("url") and not urlsplit(posting["url"]).hostname:
         raise Refused(f"{where}: url must be a full address.")
     return posting
 
 
-def read_postings(file: str) -> list[dict]:
+def read_postings(file: str, need_url: bool = True) -> list[dict]:
     raw = sys.stdin.buffer.read() if file == "-" else Path(file).read_bytes()
     try:
         found = json.loads(raw.decode("utf-8-sig"))
@@ -159,7 +164,7 @@ def read_postings(file: str) -> list[dict]:
         raise Refused(f"Not valid JSON: {error}") from None
     if not isinstance(found, list):
         raise Refused("Expected a JSON list of postings.")
-    return [checked(item, f"Posting {number}") for number, item in enumerate(found, 1)]
+    return [checked(item, f"Posting {number}", need_url) for number, item in enumerate(found, 1)]
 
 
 def change_status(record: dict, status: str, reason: str | None, again: bool = False) -> None:
@@ -189,7 +194,7 @@ def cmd_check(args: argparse.Namespace) -> None:
             continue
         this_run.append({**posting, "urls": [posting["url"]]})
         known = find(posting, records)
-        history = [known] if known else same_company(posting, records)
+        history = [known] if known else related_company(posting, records)
         label = "SEEN" if known else "SAME COMPANY" if history else "NEW"
         line = [posting["company"], posting["title"], posting.get("place"), posting["url"]]
         print(f"{label}: {' | '.join(p for p in line if p)}")
@@ -198,7 +203,7 @@ def cmd_check(args: argparse.Namespace) -> None:
 
 
 def cmd_add(args: argparse.Namespace) -> None:
-    postings = read_postings(args.file)
+    postings = read_postings(args.file, need_url=False)
     records = load()
     today = date.today().isoformat()
     stored = []
@@ -221,8 +226,16 @@ def cmd_add(args: argparse.Namespace) -> None:
             }
             records.append(record)
         change_status(record, status, posting.get("reason"))
+        applied_on = posting.get("applied_on")
+        if applied_on == "unknown":
+            record.pop("applied_on", None)
+        elif applied_on:
+            try:
+                record["applied_on"] = day(applied_on)
+            except argparse.ArgumentTypeError as error:
+                raise Refused(f"Posting {number}: applied_on: {error}") from None
         record["place"] = posting.get("place") or record["place"]
-        if posting["url"] not in record["urls"]:
+        if posting.get("url") and posting["url"] not in record["urls"]:
             record["urls"].append(posting["url"])
         stored.append(record)
     save(records)
@@ -270,7 +283,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(run=cmd_check)
 
     p = commands.add_parser("add", help="store postings")
-    p.add_argument("file", help="as for check; each may also have a status and a reason")
+    p.add_argument("file", help="as for check; each may also have status, reason and applied_on")
     p.set_defaults(run=cmd_add)
 
     p = commands.add_parser("set", help="change the status of a posting in the log")

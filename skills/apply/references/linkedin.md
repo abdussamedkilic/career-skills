@@ -17,7 +17,10 @@ and filters shown above the results.
 
 - A worldwide search is unreliable and may fall back to another region. Search a region
   such as Europe or EMEA instead.
-- LinkedIn sometimes adds filters by itself, for example `f_SAL` for salary. Remove them.
+- LinkedIn changes the address after loading. It may drop `f_WT` and add filters such as
+  `f_SAL` for salary. Read the active filters on the page and correct them there. Check
+  the work mode on each card, too.
+- Several cities or numbers for one role are usually the same job. List it once.
 - Postings placed in a single foreign country are usually open only to people there.
   Open those placed in a region first.
 
@@ -25,6 +28,9 @@ and filters shown above the results.
 
 - Use the page text. The cards are custom elements, so looking for job links in the page
   often finds nothing.
+- To open a card, find it with the browser's element search by title and company, and
+  click it. Titles like "Backend Engineer" also match "Senior Backend Engineer", so
+  compare the full title. Check the opened title before reading.
 - The ID is in the address after `currentJobId=` once a card is selected. Store
   `https://www.linkedin.com/jobs/view/<id>/`.
 - Pages load slowly: wait four to five seconds after opening a page or selecting a card.

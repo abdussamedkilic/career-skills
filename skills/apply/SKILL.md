@@ -52,7 +52,9 @@ python SKILL_DIR/scripts/jobs.py list [--status S...] [--company NAME] [--since 
   "url": "https://www.linkedin.com/jobs/view/123/", "status": "skipped", "reason": "needs Java"}]
 ```
 
-`status` and `reason` matter only for `add`. Statuses: `listed`, `skipped`, `unclear`,
+`status` and `reason` matter only for `add`, which also takes postings without `url`,
+for example earlier applications. For those set `applied_on` to the date
+(`YYYY-MM-DD`) or to `unknown`. Statuses: `listed`, `skipped`, `unclear`,
 `applied`, `interview`, `rejected`, `offer`. Do not put text copied from a page on the
 command line. Exit code 2 means the script refused: read the message and do not edit
 `jobs.json` by hand to get around it.
@@ -120,7 +122,8 @@ step.
 Collect company, title, place and address, then run `check` once for all of them:
 
 - `SEEN`: leave it out, but mention postings that are `unclear` or still `listed`.
-- `SAME COMPANY`: keep it and show the history, so the user can decide.
+- `SAME COMPANY`: keep it and show the history, so the user can decide. The names may
+  only be similar, so check that it is the same company.
 - `NEW`: keep it.
 
 Leave out postings the site marks as applied and store them as `applied`. If mail access
