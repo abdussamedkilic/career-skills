@@ -1,7 +1,7 @@
 [project]
 name = "career-skills"
 version = "0.1.0"
-description = "Agent skills that help developers turn their git history into a CV"
+description = "Agent skills that help developers turn their git history into a CV and apply for jobs"
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = []

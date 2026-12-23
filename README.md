@@ -4,8 +4,8 @@ Agent skills that help developers turn their git history into a CV and apply for
 
 | Skill | Does | Status |
 |---|---|---|
-| `skills/cv-from-git` | Finds the work you forgot in local git history and updates your CV | In testing |
-| `skills/apply` | Job search and application helper | Not designed yet |
+| `skills/cv-from-git` | Finds the work you forgot in local git history and updates your CV | Beta |
+| `skills/apply` | Finds fitting jobs on LinkedIn and Indeed and applies to the ones you pick | Beta |
 
 ## cv-from-git
 
@@ -39,6 +39,25 @@ Copy `skills/cv-from-git` to `~/.claude/skills/`, then ask:
 - Common secret formats are masked. This is best effort, not a guarantee.
 - Your data stays in `~/.career-skills/`. Back it up.
 - Check your confidentiality obligations before approving an employer's repository.
+
+## apply
+
+It suggests job fields from your CV, searches LinkedIn and Indeed for them in the order
+of places you prefer, and shows a short list. You pick the postings. It fills in the
+forms, asks when it does not know an answer, remembers that answer, and submits.
+
+> **Warning:** LinkedIn and other job sites prohibit automation and may restrict or close
+> your account. Use it at your own risk.
+
+Needs the [Claude in Chrome](https://claude.com/chrome) extension in the browser where
+you are signed in, and Python 3.10 or newer. Copy `skills/apply` to `~/.claude/skills/`,
+then ask: "Find jobs that fit my CV".
+
+- Nothing is submitted unless you picked that posting in the same conversation.
+- A local log keeps it from showing or applying to the same job twice.
+- It never enters passwords, verification codes, identity numbers or bank details.
+- The AI model sees your CV, your saved answers and the pages it opens. Your answers and
+  the log stay in `~/.career-skills/apply/`.
 
 ## Development
 
