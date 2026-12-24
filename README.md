@@ -20,6 +20,37 @@ Both skills need Python 3.10 or newer. Copy the folder of the skill you want, fo
 
 The agents share the data in `~/.career-skills/`, so you can switch between them.
 
+```sh
+git clone https://github.com/abdussamedkilic/career-skills.git
+mkdir -p ~/.agents/skills
+cp -r career-skills/skills/* ~/.agents/skills/
+```
+
+For Claude Code, use `~/.claude/skills` instead. Then restart the agent.
+
+### Google Cloud Shell
+
+`cv-from-git` should work there with Antigravity CLI (`agy`), but is untested. Install it
+with the commands above and clone the repositories you want to scan into your home
+folder, with their full history (no `--depth`).
+
+A new Cloud Shell has no git identity, and without one the scan finds none of your commits.
+Set the name and email you used in those repositories first:
+
+```sh
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+- `apply` does not work in Cloud Shell: the agent cannot reach the browser on your
+  computer, where you are signed in. Run it on your own computer.
+- The repositories, your CV and `~/.career-skills/` are then stored on a Google Cloud
+  machine. Check that you may put an employer's code there.
+- The home folder has 5 GB and is deleted after 120 days without use. In ephemeral mode
+  nothing is kept. Download your CV and a copy of `~/.career-skills/`.
+- Software installed outside the home folder is gone in the next session. If you need
+  Tectonic, put it in the home folder.
+
 ## cv-from-git
 
 It scans the git repositories in a folder, lists what you did, compares that with

@@ -30,6 +30,8 @@ tell the user and look it up in the agent's own documentation.
   newer), after they turn on remote debugging in `chrome://inspect/#remote-debugging`.
   Tell them that this gives the agent access to everything open in that browser, and
   remind them at the end of the run to turn it off.
+- Cloud Shell, SSH and other remote machines cannot reach the browser on the user's own
+  computer. Say so and stop. Do not install a browser on the remote machine.
 - A browser subagent does the work in the page. See "Browser subagents".
 
 Documentation: <https://antigravity.google/docs/browser>
