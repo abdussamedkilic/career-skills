@@ -26,7 +26,11 @@ mkdir -p ~/.agents/skills
 cp -r career-skills/skills/* ~/.agents/skills/
 ```
 
-For Claude Code, use `~/.claude/skills` instead. Then restart the agent.
+For Claude Code, use `~/.claude/skills` instead. Then restart the agent. Copies do not
+update themselves: after `git pull`, copy the folder again.
+
+`apply` does not work in the chat of claude.ai. It needs your browser and the files on your
+computer, so use Claude Code, for example in the Code tab of the desktop app.
 
 ### Google Cloud Shell
 
