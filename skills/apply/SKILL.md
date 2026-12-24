@@ -33,9 +33,10 @@ Talk to the user in their language. Answer forms in the language of the form.
 
 ## Tools
 
-The browser part needs the Claude in Chrome extension in the browser where the user is
-signed in to the job sites. If its tools are missing or no browser is connected, explain
-how to get it (<https://claude.com/chrome>) and stop. Do not switch to another browser.
+The browser part needs a browser tool that works with the user's sign-ins on the job
+sites. Read the section for your agent in `references/browsers.md`. If the tool is missing
+or no browser is connected, explain how to set it up and stop. Do not switch to another
+browser. If a subagent does the browser work, follow "Browser subagents" there.
 
 `SKILL_DIR` is the folder of this file. Use `python3`, `python` or
 `uv run --no-project python`, whichever exists (3.10 or newer).
@@ -132,6 +133,13 @@ Leave out postings the site marks as applied and store them as `applied`. If mai
 was agreed, search for application, interview and rejection mails of the companies that
 remain, and since the last run. Only read. Job alerts and newsletters prove nothing.
 Update the log and tell the user about interview or test invitations with a deadline.
+
+Not every application leaves a confirmation mail. A mail about an account at the employer
+or its application system (sign-in, "Sign in with Google", registration, verification
+code) that no logged application explains means the user may have applied there
+themselves. Mark that company's postings as "maybe applied", and before the list ask
+about them in one message, with the date of the mail. Store a yes as `applied`, with the
+user's word as the reason.
 
 ### 4. Read and sort
 
