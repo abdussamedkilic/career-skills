@@ -7,6 +7,19 @@ Agent skills that help developers turn their git history into a CV and apply for
 | `skills/cv-from-git` | Finds the work you forgot in local git history and updates your CV | Beta |
 | `skills/apply` | Finds fitting jobs on LinkedIn and Indeed and applies to the ones you pick | Beta |
 
+## Install
+
+Both skills need Python 3.10 or newer. Copy the folder of the skill you want, for example
+`skills/apply`, to the skills folder of your agent:
+
+| Agent | Folder | `cv-from-git` | `apply` |
+|---|---|---|---|
+| Claude Code | `~/.claude/skills/` | Beta | Beta |
+| Codex | `~/.agents/skills/` | Untested | Untested |
+| Antigravity | `~/.agents/skills/` | Untested | Untested |
+
+The agents share the data in `~/.career-skills/`, so you can switch between them.
+
 ## cv-from-git
 
 It scans the git repositories in a folder, lists what you did, compares that with
@@ -21,14 +34,12 @@ changing one word in the `.tex` file. The person in the samples is made up.
 |---|---|---|
 | ![Classic style](skills/cv-from-git/assets/previews/classic.png) | ![Modern style](skills/cv-from-git/assets/previews/modern.png) | ![Europass style](skills/cv-from-git/assets/previews/europass.png) |
 
-### Install
+### Use
 
-Needs git, Python 3.10 or newer and an agent that supports skills, such as Claude Code.
-For the PDF it uses an installed LaTeX or offers to install
+Needs git. For the PDF it uses an installed LaTeX or offers to install
 [Tectonic](https://github.com/tectonic-typesetting/tectonic).
 
-Copy `skills/cv-from-git` to `~/.claude/skills/`, then ask:
-"Update my CV from the repositories in ~/code".
+Ask: "Update my CV from the repositories in ~/code".
 
 ### Privacy
 
@@ -49,9 +60,16 @@ forms, asks when it does not know an answer, remembers that answer, and submits.
 > **Warning:** LinkedIn and other job sites prohibit automation and may restrict or close
 > your account. Use it at your own risk.
 
-Needs the [Claude in Chrome](https://claude.com/chrome) extension in the browser where
-you are signed in, and Python 3.10 or newer. Copy `skills/apply` to `~/.claude/skills/`,
-then ask: "Find jobs that fit my CV".
+Needs a browser tool that can use your sign-ins:
+
+- Claude Code: the [Claude in Chrome](https://claude.com/chrome) extension
+- Codex: the desktop app with the
+  [ChatGPT browser extension](https://learn.chatgpt.com/docs/chrome-extension)
+- Antigravity: the [built-in browser](https://antigravity.google/docs/browser) of the app,
+  or your own Chrome with remote debugging. That gives the agent access to everything open
+  in that browser, so turn it off afterwards.
+
+Ask: "Find jobs that fit my CV".
 
 - Nothing is submitted unless you picked that posting in the same conversation.
 - A local log keeps it from showing or applying to the same job twice.

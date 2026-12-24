@@ -19,8 +19,10 @@ Two separate skills:
 - Never invent experience, numbers or responsibilities. Ask instead.
 - Claude submits an application only after the user picked that posting in the current
   conversation. Passwords, codes, CAPTCHAs and identity numbers stay with the user.
-- Requires the Claude in Chrome extension for `apply`. Warn that job sites such as
-  LinkedIn prohibit automation and accounts can be restricted.
+- `apply` needs a browser tool with the user's sign-ins, such as Claude in Chrome. Warn that
+  job sites such as LinkedIn prohibit automation and accounts can be restricted.
+- One copy of each skill for Claude Code, Codex and Antigravity. Agent-specific notes go
+  into `references/`, not into `SKILL.md`.
 - Never use material from any employer.
 
 ## Out of scope for v1
