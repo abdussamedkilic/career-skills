@@ -133,6 +133,13 @@ was agreed, search for application, interview and rejection mails of the compani
 remain, and since the last run. Only read. Job alerts and newsletters prove nothing.
 Update the log and tell the user about interview or test invitations with a deadline.
 
+Not every application leaves a confirmation mail. A mail about an account at the employer
+or its application system (sign-in, "Sign in with Google", registration, verification
+code) that no logged application explains means the user may have applied there
+themselves. Mark that company's postings as "maybe applied", and before the list ask
+about them in one message, with the date of the mail. Store a yes as `applied`, with the
+user's word as the reason.
+
 ### 4. Read and sort
 
 Read each remaining posting to the end. Check required experience, languages, contract,
