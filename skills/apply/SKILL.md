@@ -38,6 +38,11 @@ sites. Read the section for your agent in `references/browsers.md`. If the tool 
 or no browser is connected, explain how to set it up and stop. Do not switch to another
 browser. If a subagent does the browser work, follow "Browser subagents" there.
 
+The log must be the one on the user's own computer. If you run in a sandbox, a container
+or a chat that cannot read the user's `~/.career-skills/`, say so and stop: an empty log
+there would let you apply twice. If the folder is missing on the user's own computer, it is
+a first run.
+
 `SKILL_DIR` is the folder of this file. Use `python3`, `python` or
 `uv run --no-project python`, whichever exists (3.10 or newer).
 
@@ -45,6 +50,7 @@ browser. If a subagent does the browser work, follow "Browser subagents" there.
 python SKILL_DIR/scripts/jobs.py check <file>
 python SKILL_DIR/scripts/jobs.py add <file>
 python SKILL_DIR/scripts/jobs.py set <id> <status> [--reason TEXT] [--again]
+python SKILL_DIR/scripts/jobs.py fix <file>
 python SKILL_DIR/scripts/jobs.py list [--status S...] [--company NAME] [--since YYYY-MM-DD]
 ```
 
@@ -58,17 +64,23 @@ python SKILL_DIR/scripts/jobs.py list [--status S...] [--company NAME] [--since 
 `status` and `reason` matter only for `add`, which also takes postings without `url`,
 for example earlier applications. For those set `applied_on` to the date
 (`YYYY-MM-DD`) or to `unknown`. Statuses: `listed`, `skipped`, `unclear`,
-`applied`, `interview`, `rejected`, `offer`. Do not put text copied from a page on the
-command line. Exit code 2 means the script refused: read the message and do not edit
-`jobs.json` by hand to get around it.
+`applied`, `interview`, `rejected`, `offer`.
+
+`fix` corrects details of stored postings, for example a role or date found later. Its file
+is a JSON list of objects with `id` and any of `company`, `title`, `place`, `url`,
+`applied_on`. It never changes the status.
+
+Do not put text copied from a page on the command line. Exit code 2 means the script
+refused: read the message and do not edit `jobs.json` by hand to get around it.
 
 ## Data
 
 ```text
 ~/.career-skills/profile.yaml         shared with cv-from-git
-~/.career-skills/apply/search.yaml    fields, places in order, exclusions, CV path, last run
+~/.career-skills/apply/search.yaml    fields, places in order, exclusions, CV path, sites
 ~/.career-skills/apply/answers.md     questions and answers
 ~/.career-skills/apply/jobs.json      written only by jobs.py
+~/.career-skills/apply/runs.md        what each run searched, newest first
 ```
 
 ## Steps
@@ -76,7 +88,8 @@ command line. Exit code 2 means the script refused: read the message and do not 
 ### 1. Set up
 
 If `search.yaml` exists, read it with `answers.md`, tell the user in one or two lines
-what you will search and which CV file you will send, with its date, and go to step 3.
+what you will search and which CV file you will send, with its date. Mention how many
+postings are still `listed` from earlier runs and offer to decide on them. Go to step 3.
 
 Otherwise say this first, and continue only if the user accepts it:
 
@@ -91,14 +104,17 @@ Then ask, one question at a time, and skip what `profile.yaml` or the CV answers
    anywhere"
 4. remote, hybrid or office
 5. seniority, and what they do not want
-6. whether you may search their mail for earlier applications, if a mail connector exists
+6. how often to search each site, for example LinkedIn daily and Indeed weekly
+7. whether you may search their mail for applications and answers
 
-If they applied to jobs before using this skill, offer to store those with `add`.
+If they applied to jobs before using this skill, offer to store those with `add`. With mail
+access, read `references/mail.md` and collect them from the last six months first.
 
 ### 2. Agree on the fields
 
 Suggest 3 to 5 job fields from the CV, each with two or three search terms and one line
-on why it fits. Let the user change them, then write `search.yaml`:
+on why it fits. Let the user change them, then write `search.yaml`. Keep the terms the same
+from run to run, so that runs can be compared, and change them only with the user:
 
 ```yaml
 cv: /path/to/cv.pdf
@@ -110,17 +126,30 @@ fields:
   - {name: Backend, terms: ["python backend", "django developer"]}
 seniority: up to 5 years
 exclude: [on-call only roles]
+ask_first: []      # companies to ask about before any other application there
 check_mail: false
+mail_checked: null
 accepted_risk: 2026-01-31
-last_run: null
+sites:             # every: days between searches
+  linkedin: {every: 1, last_run: null}
+  indeed: {every: 7, last_run: null}
 ```
+
+An older file may have one `last_run` for everything. Use it for LinkedIn and `null` for
+Indeed, ask how often to search each site, and write the new form.
 
 ### 3. Search
 
-Read `references/linkedin.md` and `references/indeed.md`. Go through the places in
-order. For each place search every field on LinkedIn, then on Indeed, newest first,
-from the last run until today (one week on the first run). Nothing is submitted in this
-step.
+A site is due when `every` days have passed since its `last_run`, or when the user asks for
+it. Say which sites are due and which are not. Read the reference of each site that is due:
+`references/linkedin.md`, `references/indeed.md`.
+
+Go through the places in order. For each place search every term on each due site, newest
+first, from the `last_run` of that site until today (one week if it is `null`). Nothing is
+submitted in this step.
+
+Note for every search: site, place, term, period, pages read, results read, and what was
+skipped or failed. An unread page is a gap, not an empty result.
 
 Collect company, title, place and address, then run `check` once for all of them:
 
@@ -129,10 +158,12 @@ Collect company, title, place and address, then run `check` once for all of them
   only be similar, so check that it is the same company.
 - `NEW`: keep it.
 
-Leave out postings the site marks as applied and store them as `applied`. If mail access
-was agreed, search for application, interview and rejection mails of the companies that
-remain, and since the last run. Only read. Job alerts and newsletters prove nothing.
-Update the log and tell the user about interview or test invitations with a deadline.
+Leave out postings the site marks as applied and store them as `applied`.
+
+If `check_mail` is true, follow `references/mail.md`: all application mails since
+`mail_checked`, and the companies that remain. Only read. Update the log, set `mail_checked`,
+and tell the user about interview or test invitations with a deadline. If there is no mail
+connector or it fails, tell the user that the mail was not checked. Never skip it silently.
 
 Not every application leaves a confirmation mail. A mail about an account at the employer
 or its application system (sign-in, "Sign in with Google", registration, verification
@@ -155,8 +186,12 @@ Send one message, grouped by place in the user's order and numbered across all g
 - **Weak match:** the same in one line
 - **Ruled out:** company, role, reason
 
-Say when the search was cut short or a site did not work. Store everything with `add`:
-ruled out as `skipped` with the reason, the rest as `listed`. Set `last_run`.
+Store everything with `add`: ruled out as `skipped` with the reason, the rest as `listed`.
+
+Below the list show the searches of this run as a table: site, place, term, pages, results
+read, new, skipped or failed. Put the same table with the date at the top of `runs.md`. If
+the numbers are far from the last run for the same term, say so. Set `last_run` only for
+sites whose searches all worked. For the others name the gap and keep the old date.
 
 Ask which numbers to apply to, and wait. Store what the user turns down as `skipped`.
 

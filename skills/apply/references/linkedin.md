@@ -15,11 +15,15 @@ and filters shown above the results.
 | `geoId` | exact place. Pick the place once in the search box and copy the ID from the address. Store it in `search.yaml`. |
 | `start` | skip results, in steps of 25 |
 
+- Use plain words, one search per term. LinkedIn now opens an AI search page
+  (`/jobs/search-results/`), where quotes and `OR` find no better matches.
+- Below the line "We found more results related to your search that may not be exact matches"
+  the results only loosely fit. Read their titles, but expect little.
 - A worldwide search is unreliable and may fall back to another region. Search a region
   such as Europe or EMEA instead.
-- LinkedIn changes the address after loading. It may drop `f_WT` and add filters such as
-  `f_SAL` for salary. Read the active filters on the page and correct them there. Check
-  the work mode on each card, too.
+- LinkedIn changes the address after loading. It may replace `f_WT` with an `f_SAL` code even
+  though only "Remote" is active. Trust the active filters on the page, not the address, and
+  check the work mode on each card, too.
 - Several cities or numbers for one role are usually the same job. List it once.
 - Postings placed in a single foreign country are usually open only to people there.
   Open those placed in a region first.
@@ -37,6 +41,10 @@ and filters shown above the results.
 - The list loads while scrolling. Read the first two pages per search. After that results
   rarely fit.
 - "Applied" on a card or in My Jobs means there was an application.
+- The job tracker, `https://www.linkedin.com/jobs-tracker/?stage=applied`, lists every
+  application sent through LinkedIn with role, company and address, ten per page. On the
+  first run read all of it and store it: it is more complete than the mails. Later the first
+  page is enough. It shows only a rough age such as "3w ago", so take dates from the mails.
 
 ## Easy Apply
 

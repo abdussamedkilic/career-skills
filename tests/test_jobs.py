@@ -216,3 +216,50 @@ def test_date_of_an_earlier_application_is_kept(add, log):
     assert first["applied_on"] == "2025-11-03"
     assert "applied_on" not in second
     assert "applied_on" in add("applied", "Demo", url=LINKEDIN.format(3), applied_on="May", code=2)
+
+
+@pytest.fixture
+def fix(run, tmp_path):
+    def _fix(*changes, code=0):
+        file = tmp_path / "fix.json"
+        file.write_text(json.dumps(changes), encoding="utf-8")
+        return run("fix", file, code=code)
+
+    return _fix
+
+
+def test_details_of_an_application_can_be_corrected(add, fix, check, log):
+    add("applied", title="Unknown role", url=INDEED.format("ab12"), applied_on="unknown")
+    fix({"id": 1, "title": "AI Engineer", "applied_on": "2025-08-20", "url": LINKEDIN.format(7)})
+    (record,) = json.loads(log.read_text(encoding="utf-8"))
+    assert (record["title"], record["applied_on"]) == ("AI Engineer", "2025-08-20")
+    assert record["status"] == "applied"
+    assert check(posting(title="Other", url=LINKEDIN.format(7))).startswith("SEEN")
+    fix({"id": 1, "applied_on": "unknown"})
+    assert "applied_on" not in json.loads(log.read_text(encoding="utf-8"))[0]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"id": 9, "title": "AI Engineer"},
+        {"id": 1, "status": "listed"},
+        {"id": 1, "title": " "},
+        {"id": 1, "applied_on": "May"},
+        {"id": 1, "url": "example.com"},
+        {"id": 1, "url": LINKEDIN.format(2)},
+        {"id": 1},
+        "text",
+    ],
+)
+def test_refused_correction_changes_nothing(add, fix, log, change):
+    add("applied")
+    add("listed", "Sample GmbH", url=LINKEDIN.format(2))
+    before = log.read_text(encoding="utf-8")
+    fix({"id": 2, "title": "Changed"}, change, code=2)
+    assert log.read_text(encoding="utf-8") == before
+
+
+def test_a_posting_that_was_only_listed_gets_no_application_date(add, fix):
+    add("listed")
+    assert "application" in fix({"id": 1, "applied_on": "2025-08-20"}, code=2)

@@ -28,6 +28,7 @@ LEGAL_FORMS = frozenset(
 )
 GENDER_MARK = re.compile(r"\b[mfwdhx](\s*/\s*[mfwdhx]){1,3}\b", re.IGNORECASE)
 TRACKING = re.compile(r"^(utm_.*|ref|refid|trk|trackingid|gclid|fbclid|src|source)$", re.IGNORECASE)
+FIXABLE = {"id", "company", "title", "place", "url", "applied_on"}
 FIELDS = {"id", "company", "title", "place", "urls", "status", "reason", "added", "updated"}
 
 
@@ -156,15 +157,30 @@ def checked(posting: object, where: str, need_url: bool) -> dict:
     return posting
 
 
-def read_postings(file: str, need_url: bool = True) -> list[dict]:
+def read_list(file: str) -> list:
     raw = sys.stdin.buffer.read() if file == "-" else Path(file).read_bytes()
     try:
         found = json.loads(raw.decode("utf-8-sig"))
     except ValueError as error:
         raise Refused(f"Not valid JSON: {error}") from None
     if not isinstance(found, list):
-        raise Refused("Expected a JSON list of postings.")
+        raise Refused("Expected a JSON list.")
+    return found
+
+
+def read_postings(file: str, need_url: bool = True) -> list[dict]:
+    found = read_list(file)
     return [checked(item, f"Posting {number}", need_url) for number, item in enumerate(found, 1)]
+
+
+def set_applied_on(record: dict, value: str, where: str) -> None:
+    if value == "unknown":
+        record.pop("applied_on", None)
+        return
+    try:
+        record["applied_on"] = day(value)
+    except (argparse.ArgumentTypeError, TypeError):
+        raise Refused(f"{where}: applied_on: use YYYY-MM-DD or unknown.") from None
 
 
 def change_status(record: dict, status: str, reason: str | None, again: bool = False) -> None:
@@ -226,14 +242,8 @@ def cmd_add(args: argparse.Namespace) -> None:
             }
             records.append(record)
         change_status(record, status, posting.get("reason"))
-        applied_on = posting.get("applied_on")
-        if applied_on == "unknown":
-            record.pop("applied_on", None)
-        elif applied_on:
-            try:
-                record["applied_on"] = day(applied_on)
-            except argparse.ArgumentTypeError as error:
-                raise Refused(f"Posting {number}: applied_on: {error}") from None
+        if posting.get("applied_on"):
+            set_applied_on(record, posting["applied_on"], f"Posting {number}")
         record["place"] = posting.get("place") or record["place"]
         if posting.get("url") and posting["url"] not in record["urls"]:
             record["urls"].append(posting["url"])
@@ -251,6 +261,41 @@ def cmd_set(args: argparse.Namespace) -> None:
     change_status(record, args.status, args.reason, args.again)
     save(records)
     print(describe(record))
+
+
+def cmd_fix(args: argparse.Namespace) -> None:
+    """Correct details only. The status has its own command with its own checks."""
+    records = load()
+    fixed = []
+    for number, change in enumerate(read_list(args.file), 1):
+        where = f"Correction {number}"
+        if not isinstance(change, dict) or not {"id"} < change.keys() <= FIXABLE:
+            raise Refused(f"{where}: expected id and one or more of {', '.join(sorted(FIXABLE))}.")
+        if not all(isinstance(v, str) and v.strip() for k, v in change.items() if k != "id"):
+            raise Refused(f"{where}: values must be text and not empty.")
+        record = next((r for r in records if r["id"] == change["id"]), None)
+        if not record:
+            raise Refused(f"{where}: no posting #{change['id']} in the log.")
+        if "applied_on" in change:
+            if record["status"] not in APPLICATION:
+                raise Refused(f"{where}: #{record['id']} is not an application.")
+            set_applied_on(record, change["applied_on"], where)
+        if "url" in change:
+            if not urlsplit(change["url"]).hostname:
+                raise Refused(f"{where}: url must be a full address.")
+            key = posting_key(change["url"])
+            owner = next((r for r in records if key in map(posting_key, r["urls"])), None)
+            if owner and owner is not record:
+                raise Refused(f"{where}: this address belongs to {describe(owner)}")
+            if not owner:
+                record["urls"].append(change["url"])
+        for field in ("company", "title", "place"):
+            record[field] = change.get(field, record[field])
+        record["updated"] = date.today().isoformat()
+        fixed.append(record)
+    save(records)
+    for record in fixed:
+        print(describe(record))
 
 
 def cmd_list(args: argparse.Namespace) -> None:
@@ -292,6 +337,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--reason")
     p.add_argument("--again", action="store_true", help="the user wants to apply a second time")
     p.set_defaults(run=cmd_set)
+
+    p = commands.add_parser("fix", help="correct the details of stored postings")
+    p.add_argument("file", help="JSON list of {id, company, title, place, url, applied_on}")
+    p.set_defaults(run=cmd_fix)
 
     p = commands.add_parser("list", help="print the log, newest first")
     p.add_argument("--status", nargs="+", choices=STATUSES)
